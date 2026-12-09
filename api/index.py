@@ -17,6 +17,9 @@ def get_db():
     db_url = os.environ.get("DATABASE_URL")
     if not db_url:
         raise RuntimeError("DATABASE_URL environment variable is not set")
+    if "sslmode=" not in db_url:
+        sep = "&" if "?" in db_url else "?"
+        db_url = f"{db_url}{sep}sslmode=require"
     return psycopg2.connect(db_url, cursor_factory=RealDictCursor)
 
 
@@ -57,8 +60,9 @@ class handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
-        conn = get_db()
+        conn = None
         try:
+            conn = get_db()
             with conn.cursor() as cur:
                 if path == "/api/me":
                     user = self.get_current_user(cur)
@@ -159,15 +163,19 @@ class handler(BaseHTTPRequestHandler):
                     return self.send_json({"stats": stats, "users": users, "rides": rides, "reports": reports})
 
                 self.send_json({"error": "Endpoint not found"}, 404)
+        except Exception as e:
+            self.send_json({"error": f"Server error: {str(e)}"}, 500)
         finally:
-            conn.close()
+            if conn:
+                conn.close()
 
     def do_POST(self):
         parsed = urlparse(self.path)
         path = parsed.path
         data = self.read_json()
-        conn = get_db()
+        conn = None
         try:
+            conn = get_db()
             with conn.cursor() as cur:
                 if path == "/api/auth/register":
                     name = data.get("name", "").strip()
@@ -293,14 +301,18 @@ class handler(BaseHTTPRequestHandler):
                     return self.send_json({"ok": True})
 
                 self.send_json({"error": "Endpoint not found"}, 404)
+        except Exception as e:
+            self.send_json({"error": f"Server error: {str(e)}"}, 500)
         finally:
-            conn.close()
+            if conn:
+                conn.close()
 
     def do_PUT(self):
         parsed = urlparse(self.path)
         data = self.read_json()
-        conn = get_db()
+        conn = None
         try:
+            conn = get_db()
             with conn.cursor() as cur:
                 user = self.get_current_user(cur)
                 if not user:
@@ -324,5 +336,8 @@ class handler(BaseHTTPRequestHandler):
                     conn.commit()
                     return self.send_json({"user": self.sanitize_user(updated)})
                 self.send_json({"error": "Endpoint not found"}, 404)
+        except Exception as e:
+            self.send_json({"error": f"Server error: {str(e)}"}, 500)
         finally:
-            conn.close()
+            if conn:
+                conn.close()
