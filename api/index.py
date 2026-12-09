@@ -58,8 +58,8 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
-        path = parsed.path
         qs = parse_qs(parsed.query)
+        path = qs.get("__path", [parsed.path])[0]
         conn = None
         try:
             conn = get_db()
@@ -171,7 +171,8 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        path = parsed.path
+        qs = parse_qs(parsed.query)
+        path = qs.get("__path", [parsed.path])[0]
         data = self.read_json()
         conn = None
         try:
@@ -309,6 +310,8 @@ class handler(BaseHTTPRequestHandler):
 
     def do_PUT(self):
         parsed = urlparse(self.path)
+        qs = parse_qs(parsed.query)
+        path = qs.get("__path", [parsed.path])[0]
         data = self.read_json()
         conn = None
         try:
@@ -317,7 +320,7 @@ class handler(BaseHTTPRequestHandler):
                 user = self.get_current_user(cur)
                 if not user:
                     return self.send_json({"error": "Unauthorized"}, 401)
-                if parsed.path == "/api/me":
+                if path == "/api/me":
                     cur.execute(
                         """
                         UPDATE users
