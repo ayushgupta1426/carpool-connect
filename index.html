@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="campus">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carpool Connect — Woxsen University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Interactive Premium Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand interactive" onclick="switchView('home')">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 17h14M5 17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-3h8l2 3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2M7 17v2m10-2v2" />
+          <circle cx="7.5" cy="12.5" r="1.5" />
+          <circle cx="16.5" cy="12.5" r="1.5" />
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">Carpool Connect</span>
+        <span class="brand-sub">Woxsen University</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn active interactive" data-view="home" onclick="switchView('home')">Find & Offer</button>
+      <button class="nav-btn women-nav interactive" data-view="women" onclick="switchView('women')">
+        <span class="pulse-dot"></span> Women SheRide
+      </button>
+      <button class="nav-btn interactive" data-view="profile" onclick="switchView('profile')">My Profile</button>
+      <button class="nav-btn admin-nav interactive" id="adminNavBtn" data-view="admin" onclick="switchView('admin')">Admin Portal</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <!-- 4 Theme Switcher -->
+      <div class="theme-switcher" title="Switch Theme">
+        <button class="theme-dot interactive" data-theme-btn="campus" style="background:#0D9488" title="Campus Light" onclick="setTheme('campus')"></button>
+        <button class="theme-dot interactive" data-theme-btn="midnight" style="background:#0F172A" title="Midnight Dark" onclick="setTheme('midnight')"></button>
+        <button class="theme-dot interactive" data-theme-btn="emerald" style="background:#059669" title="Emerald Eco" onclick="setTheme('emerald')"></button>
+        <button class="theme-dot interactive" data-theme-btn="sunset" style="background:#F97316" title="Royal Sunset" onclick="setTheme('sunset')"></button>
+      </div>
+
+      <button class="btn btn-primary interactive" id="authBtn" onclick="openAuthModal()">Sign In</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- HOME / FIND & OFFER VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">DESIGN THINKING PROJECT · WOXSEN CAMPUS</div>
+          <h1>One Ride.<br /><span class="gradient-text">Multiple Benefits.</span></h1>
+          <p class="hero-desc">
+            A smart &amp; safe campus carpooling platform connecting Woxsen students, faculty, and staff travelling along similar routes. Save money, reduce traffic, and ride with verified partners.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg interactive" onclick="document.getElementById('searchFrom').focus()">Find a Ride</button>
+            <button class="btn btn-outline btn-lg interactive" onclick="openOfferModal()">+ Offer a Ride</button>
+          </div>
+          <div class="impact-strip">
+            <div class="impact-item"><strong>₹45</strong><span>Avg. Campus Fare</span></div>
+            <div class="impact-item"><strong>100%</strong><span>College ID Verified</span></div>
+            <div class="impact-item"><strong>3.4 kg</strong><span>CO₂ Saved / Ride</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive Campus Map Card -->
+        <div class="map-card interactive">
+          <div class="map-header">
+            <span class="live-badge"><span class="pulse-dot green"></span> Live Campus Routes</span>
+            <span class="map-time">8:30 AM Peak</span>
+          </div>
+          <svg class="campus-map-svg" viewBox="0 0 400 240">
+            <defs>
+              <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--primary)" />
+              </linearGradient>
+            </defs>
+            <!-- Grid roads -->
+            <path d="M20 60 H380 M20 120 H380 M20 180 H380 M90 20 V220 M200 20 V220 M310 20 V220" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4" />
+            <!-- Active Route -->
+            <path d="M90 180 L90 120 L200 120 L310 120 L310 60" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Nodes -->
+            <circle cx="90" cy="180" r="10" fill="var(--accent)" />
+            <text x="90" y="205" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Hostel</text>
+
+            <circle cx="200" cy="120" r="10" fill="var(--primary)" />
+            <text x="200" y="145" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Main Gate</text>
+
+            <circle cx="310" cy="60" r="16" fill="var(--primary)" />
+            <text x="310" y="64" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">W</text>
+            <text x="310" y="34" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Woxsen Campus</text>
+          </svg>
+          <div class="map-footer">
+            <div>
+              <strong>3 riders heading to campus</strong>
+              <p>8:30 AM · Woxsen University</p>
+            </div>
+            <button class="btn btn-sm btn-primary interactive" onclick="filterRides()">View Matches</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="search-panel">
+        <div class="search-field">
+          <label>From</label>
+          <input type="text" id="searchFrom" placeholder="Hostel / Jubilee Hills / Gachibowli" oninput="filterRides()" />
+        </div>
+        <div class="search-field">
+          <label>To</label>
+          <input type="text" id="searchTo" placeholder="Woxsen Campus" oninput="filterRides()" />
+        </div>
+        <div class="search-field">
+          <label>Filter</label>
+          <select id="searchWomenOnly" onchange="filterRides()">
+            <option value="0">All Verified Rides</option>
+            <option value="1">Women-Only (SheRide)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary interactive" onclick="filterRides()">Search Rides</button>
+      </div>
+
+      <!-- Matching Rides Grid -->
+      <div class="section-header">
+        <h2>Matching Rides</h2>
+        <span id="rideCount" class="muted-text">Loading rides...</span>
+      </div>
+      <div id="ridesGrid" class="rides-grid"></div>
+    </section>
+
+    <!-- WOMEN SECTION (SHERIDE) -->
+    <section id="view-women" class="view">
+      <div class="women-hero">
+        <div>
+          <span class="women-badge">SHERIDE · WOMEN-ONLY SAFETY HUB</span>
+          <h2>Safe, Verified Rides for Women at Woxsen</h2>
+          <p>Travel exclusively with ID-verified female students and faculty. Includes one-tap SOS alert, live trip sharing with trusted contacts, and priority campus pickup.</p>
+        </div>
+        <div class="sos-box">
+          <button class="btn-sos interactive" onclick="triggerSOS()">
+            <span>SOS</span>
+            <small>Emergency Alert</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="women-features">
+        <div class="feature-card interactive">
+          <h4>100% Female Drivers &amp; Riders</h4>
+          <p>Every SheRide match is strictly filtered for verified female Woxsen IDs.</p>
+        </div>
+        <div class="feature-card interactive">
+          <h4>Trusted Contact Auto-Share</h4>
+          <p>Share live route, driver vehicle number, and ETA with family or friends.</p>
+        </div>
+        <div class="feature-card interactive">
+          <h4>Campus Security Link</h4>
+          <p>Direct 24/7 escalation to Woxsen University Campus Security Desk.</p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Available Women-Only Rides</h2>
+        <button class="btn btn-women interactive" onclick="openOfferModal(true)">+ Offer Women-Only Ride</button>
+      </div>
+      <div id="womenRidesGrid" class="rides-grid"></div>
+    </section>
+
+    <!-- OLA / UBER STYLE PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div id="profileContent" class="profile-layout">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ADMIN PORTAL VIEW -->
+    <section id="view-admin" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Woxsen Admin Portal</h2>
+          <p class="muted-text">College ID verification, safety reports, and campus sustainability metrics</p>
+        </div>
+        <button class="btn btn-outline interactive" onclick="loadAdminData()">Refresh Data</button>
+      </div>
+      <div id="adminContent"></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL (EMAIL & PHONE LOGIN / REGISTER) -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close interactive" onclick="closeModal('authModal')">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active interactive" id="tabLogin" onclick="setAuthMode('login')">Sign In</button>
+        <button class="auth-tab interactive" id="tabRegister" onclick="setAuthMode('register')">Create Account</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="registerFields" style="display:none;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="authName" placeholder="e.g. Aarav Patel" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Role</label>
+              <select id="authRole">
+                <option value="student">College Student</option>
+                <option value="faculty">Faculty Member</option>
+                <option value="staff">University Staff</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="authGender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Woxsen College ID</label>
+            <input type="text" id="authCollegeId" placeholder="e.g. WXU2025104" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="authRegPhone" placeholder="10-digit mobile number" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="identifierLabel">Email or Phone Number</label>
+          <input type="text" id="authIdentifier" placeholder="rahul@woxsen.edu.in or 9876543210" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="authPassword" placeholder="Enter your password" required />
+        </div>
+        <div id="authError" class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-full interactive" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OFFER RIDE MODAL -->
+  <div id="offerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close interactive" onclick="closeModal('offerModal')">&times;</button>
+      <h3>Offer a Campus Ride</h3>
+      <form onsubmit="handleOfferRide(event)">
+        <div class="form-group">
+          <label>Pickup Location</label>
+          <input type="text" id="offerFrom" placeholder="e.g. Jubilee Hills" required />
+        </div>
+        <div class="form-group">
+          <label>Destination</label>
+          <input type="text" id="offerTo" value="Woxsen Campus" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <select id="offerDate" required>
+              <option value="Today">Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="Mon - Fri (Weekdays)">Mon - Fri (Weekdays)</option>
+              <option value="This Weekend">This Weekend</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="offerTime" required>
+              <option value="7:30 AM">7:30 AM</option>
+              <option value="8:00 AM">8:00 AM</option>
+              <option value="8:20 AM">8:20 AM</option>
+              <option value="8:30 AM" selected>8:30 AM</option>
+              <option value="9:00 AM">9:00 AM</option>
+              <option value="9:30 AM">9:30 AM</option>
+              <option value="12:30 PM">12:30 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="4:30 PM">4:30 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Available Seats</label>
+            <input type="number" id="offerSeats" value="3" min="1" max="6" required />
+          </div>
+          <div class="form-group">
+            <label>Fare per Seat (₹)</label>
+            <input type="number" id="offerFare" value="50" min="10" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehicle Info</label>
+            <input type="text" id="offerVehicle" placeholder="e.g. Swift Dzire · TS 09 EX 1234" required />
+          </div>
+          <div class="form-group">
+            <label>Driver Phone</label>
+            <input type="tel" id="offerDriverPhone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="offerWomenOnly" />
+          <span>Women-Only SheRide (verified female riders only)</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full interactive">Publish Ride</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIVE TRACKING & DRIVER DETAILS MODAL -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:540px;">
+      <button class="modal-close interactive" onclick="closeTrackModal()">&times;</button>
+      <div class="map-header" style="margin-bottom:10px;">
+        <h3 id="trackTitle">Live Ride Tracking</h3>
+        <span id="trackStatusBadge" class="live-badge"><span class="pulse-dot green"></span> Standby</span>
+      </div>
+
+      <div id="trackDriverCard" class="ride-route" style="display:flex;justify-content:space-between;align-items:center;">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="map-card" style="padding:12px;margin:12px 0;">
+        <svg id="trackMapSvg" class="campus-map-svg" viewBox="0 0 400 200" style="margin:0;">
+          <path d="M20 50 H380 M20 100 H380 M20 150 H380 M80 20 V180 M200 20 V180 M320 20 V180" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4" />
+          <path d="M60 150 Q180 120 330 50" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="6 4" />
+          <!-- Campus Destination -->
+          <circle cx="330" cy="50" r="14" fill="var(--primary)" />
+          <text x="330" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">W</text>
+          <text x="330" y="28" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">Woxsen Campus</text>
+          <!-- Live Driver Pin -->
+          <g id="driverPin" transform="translate(80, 145)">
+            <circle cx="0" cy="0" r="14" fill="var(--accent)" opacity="0.25" />
+            <circle cx="0" cy="0" r="8" fill="var(--accent)" stroke="#fff" stroke-width="2" />
+          </g>
+        </svg>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:0.8rem;">
+          <span id="trackCoords" class="muted-text">GPS: 17.4401, 78.3489</span>
+          <a id="gmapsLink" href="https://maps.google.com/?q=17.4401,78.3489" target="_blank" class="interactive" style="color:var(--primary);font-weight:700;text-decoration:none;">Open in Google Maps ↗</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-outline interactive" onclick="askDriverLocation()">Ask Driver for Location</button>
+        <button class="btn btn-primary interactive" id="hostLocBtn" onclick="toggleHostLocation()">Host My Location (Driver)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
